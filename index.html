@@ -1,143 +1,1013 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 
 <head>
+    <!-- Basic Meta -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Wyclife</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="thankyou" href="thankyou.html" />
+    <title>Wycliffe Kipngeno | Junior Full-Stack Developer</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Wycliffe Kipngeno is a Junior Full-Stack Software Engineer specializing in Python, Django, React, and modern web development. Available for freelance projects and junior roles." />
+    <meta name="keywords"
+        content="Junior Software Engineer, Full Stack Developer, Python Developer, Django, React, Freelance Web Developer, Kenya" />
+    <meta name="author" content="Wycliffe Kipngeno" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Wycliffe Kipngeno | Junior Full-Stack Developer" />
+    <meta property="og:description"
+        content="Building responsive, scalable web applications and solving real-world problems." />
+    <meta property="og:image" content="assets/ProfilePhoto.jpg" />
+    <meta property="og:type" content="website" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/favicon.png" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        accent: '#10b981',
+                        darkbg: '#020617',
+                        lightbg: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
 </head>
 
-<body>
+<body class="bg-lightbg text-slate-900 dark:bg-darkbg dark:text-slate-200">
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
-        <div class="container">
-            <a class="navbar-brand" href="#">Portfolio</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
+    <!-- ================= MODAL ================= -->
+    <div id="skillModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50">
+
+        <div class="bg-white dark:bg-darkbg rounded-xl max-w-lg w-full p-6 relative">
+
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-xl">&times;</button>
+
+            <h3 id="modalTitle" class="text-2xl font-bold mb-4"></h3>
+            <ul id="modalContent" class="space-y-2 text-gray-600 dark:text-gray-400"></ul>
+        </div>
+    </div>
+
+
+    <nav class="fixed top-0 w-full bg-white/80 dark:bg-darkbg/80 backdrop-blur z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+
+            <!-- Logo -->
+            <h1 class="text-xl font-bold">Wycliffe Kipngeno</h1>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-6">
+                <a href="#about" class="hover:text-primary">About</a>
+                <a href="#skills" class="hover:text-primary">Skills</a>
+                <a href="#services" class="hover:text-primary">Services</a>
+                <a href="#projects" class="hover:text-primary">Projects</a>
+                <a href="#contact" class="hover:text-primary">Contact</a>
+
+                <button id="themeToggle" aria-label="Toggle theme"
+                    class="p-2 rounded-lg bg-gray-200 dark:bg-gray-800 transition">
+
+                    <!-- Sun Icon -->
+                    <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg"
+                        class="w-5 h-5 hidden dark:block text-yellow-400" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414M16.95 16.95l1.414 1.414M7.05 7.05L5.636 5.636M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                    </svg>
+
+                    <!-- Moon Icon -->
+                    <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg"
+                        class="w-5 h-5 block dark:hidden text-slate-700" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                    </svg>
+                </button>
+
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menuToggle" aria-label="Toggle menu"
+                class="md:hidden p-2 rounded-lg bg-gray-200 dark:bg-gray-800">
+
+                <!-- Hamburger SVG -->
+                <svg id="menuIcon" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 transition-transform duration-300"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
             </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link active" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                </ul>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="overflow-hidden max-h-0 transition-all duration-300 ease-in-out
+           bg-white dark:bg-darkbg border-t dark:border-gray-700">
+
+            <div class="px-6 py-4 flex flex-col gap-4">
+                <a href="#about" onclick="closeMenu()" class="hover:text-primary">About</a>
+                <a href="#skills" onclick="closeMenu()" class="hover:text-primary">Skills</a>
+                <a href="#services" onclick="closeMenu()" class="hover:text-primary">Services</a>
+                <a href="#projects" onclick="closeMenu()" class="hover:text-primary">Projects</a>
+                <a href="#contact" onclick="closeMenu()" class="hover:text-primary">Contact</a>
+
+                <button id="themeToggleMobile" aria-label="Toggle theme"
+                    class="p-2 rounded-lg bg-gray-200 dark:bg-gray-800 transition flex items-center gap-2">
+
+                    <!-- Sun -->
+                    <svg class="w-5 h-5 hidden dark:block text-yellow-400" xmlns="http://www.w3.org/2000/svg"
+                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414M16.95 16.95l1.414 1.414M7.05 7.05L5.636 5.636M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                    </svg>
+
+                    <!-- Moon -->
+                    <svg class="w-5 h-5 block dark:hidden text-slate-700" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                    </svg>
+
+                    <span class="text-sm">Theme</span>
+                </button>
+
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header class="bg-primary text-white text-center py-5 max-h-[90%]">
-        <div class="container">
-            <div class="row align-items-center">
-                <!-- Profile Image -->
-                <div class="col-md-4 text-center mb-4 mb-md-0">
-                    <img src="assets/ProfilePhoto.jpg" alt="Profile Photo" class="img-fluid rounded-circle shadow"
-                        style="max-width: 250px;" />
-                </div>
 
-                <!-- Intro Text -->
-                <div class="col-md-8 text-center text-md-start">
-                    <h1>Hi, I'm Wycliffe</h1>
-                    <p class="lead">Diploma Student in Computer Science | Aspiring Software Developer</p>
-                    <a href="assets/cv.pdf" class="btn btn-light mt-3" download>Download CV</a>
-                </div>
+    <!-- ================= HERO ================= -->
+    <section class="min-h-screen flex items-center justify-center
+         bg-lightbg text-slate-900
+         dark:bg-gradient-to-br dark:from-darkbg dark:to-slate-900 dark:text-white
+         text-center px-6 pt-24">
+
+        <div data-aos="fade-up" class="max-w-2xl space-y-6">
+
+            <!-- Role Badge -->
+            <span class="inline-block px-4 py-1 text-sm font-medium rounded-full
+           bg-primary/10 text-primary
+           dark:bg-primary/20">
+                Junior Full-Stack Software Engineer
+            </span>
+
+            <!-- Name -->
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight
+           bg-gradient-to-r from-primary to-purple-500
+           bg-clip-text text-transparent">
+                Wycliffe Kipngeno
+            </h1>
+
+            <!-- Animated subtitle feel (static but modern) -->
+            <p class="text-lg md:text-xl text-slate-600 dark:text-gray-300 leading-relaxed">
+                I build <span class="font-semibold text-primary">scalable web applications</span>,
+                write clean code, and turn ideas into reliable digital products.
+            </p>
+
+            <!-- Supporting line -->
+            <p class="text-slate-500 dark:text-gray-400 text-sm md:text-base">
+                Focused on Python, Django, React, and modern web technologies.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap justify-center gap-4 pt-4">
+                <a href="#projects" class="px-6 py-3 bg-primary text-white rounded-lg font-semibold
+             hover:shadow-lg hover:-translate-y-0.5 transition">
+                    View My Work
+                </a>
+
+                <a href="#contact" class="px-6 py-3 border border-primary text-primary rounded-lg
+             hover:bg-primary hover:text-white transition">
+                    Contact Me
+                </a>
             </div>
-        </div>
-    </header>
 
-    <!-- About Section -->
-    <section id="about" class="py-5">
-        <div class="container">
-            <h2 class="text-center mb-4">About Me</h2>
-            <p class="text-center">I'm a passionate Computer Science student based in Kenya, currently pursuing a
-                Diploma in Computer Science. I enjoy coding, building small projects, and continuously learning new
-                technologies.</p>
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="py-20" data-aos="fade-up">
+        <div class="max-w-6xl mx-auto px-6 grid gap-10 md:grid-cols-2 items-center">
+
+            <!-- Profile Image -->
+            <div class="flex justify-center md:justify-start">
+                <img src="assets/ProfilePhoto.jpg" alt="Wycliffe Bett"
+                    class="w-64 h-64 rounded-2xl object-cover border-4 border-primary shadow-lg">
+            </div>
+
+            <!-- About Text -->
+            <div class="text-center md:text-left">
+                <h2 class="text-3xl font-bold mb-6">About Me</h2>
+
+                <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                    I’m a Junior Full-Stack Software Engineer with experience in
+                    <span class="font-semibold text-primary">Python, Django, and React</span>.
+                    I enjoy working both independently and in teams to turn ideas into
+                    reliable digital products.
+                </p>
+
+                <p class="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed">
+                    I’m passionate about clean code, continuous learning, and building
+                    solutions that solve real-world problems.
+                </p>
+            </div>
+
         </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="bg-light py-5">
-        <div class="container">
-            <h2 class="text-center mb-4">Skills</h2>
-            <div class="row text-center">
-                <div class="col-md-3 mb-3"><strong>HTML5</strong></div>
-                <div class="col-md-3 mb-3"><strong>CSS3</strong></div>
-                <div class="col-md-3 mb-3"><strong>JavaScript</strong></div>
-                <div class="col-md-3 mb-3"><strong>Python</strong></div>
-                <div class="col-md-3 mb-3"><strong>MySQL</strong></div>
-                <div class="col-md-3 mb-3"><strong>Git & GitHub</strong></div>
-                <div class="col-md-3 mb-3"><strong>Bootstrap</strong></div>
-                <div class="col-md-3 mb-3"><strong>Linux Basics</strong></div>
+
+    <!-- ================= SKILLS ================= -->
+    <section id="skills" class="py-20 bg-gray-100 dark:bg-slate-900">
+        <div class="max-w-6xl mx-auto px-6">
+
+            <h2 class="text-3xl font-bold text-center mb-12" data-aos="fade-up">
+                Skills & Tech Stack
+            </h2>
+
+            <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+
+                <!-- Frontend Card -->
+                <div onclick="openModal('frontend')" class="cursor-pointer group bg-white dark:bg-darkbg p-6 rounded-xl shadow
+               hover:-translate-y-2 hover:shadow-2xl transition" data-aos="fade-up">
+
+                    <div class="flex gap-4 text-4xl text-primary mb-4">
+                        <i class="devicon-react-original"></i>
+                        <i class="devicon-javascript-plain"></i>
+                        <i class="devicon-tailwindcss-plain"></i>
+                    </div>
+
+                    <h3 class="text-xl font-semibold group-hover:text-primary">
+                        Frontend Development
+                    </h3>
+
+                    <p class="mt-2 text-gray-600 dark:text-gray-400 text-sm">
+                        Interactive, responsive user interfaces
+                    </p>
+                </div>
+
+                <!-- Backend Card -->
+                <div onclick="openModal('backend')" class="cursor-pointer group bg-white dark:bg-darkbg p-6 rounded-xl shadow
+               hover:-translate-y-2 hover:shadow-2xl transition" data-aos="fade-up" data-aos-delay="100">
+
+                    <div class="flex gap-4 text-4xl text-primary mb-4">
+                        <i class="devicon-python-plain"></i>
+                        <i class="devicon-django-plain"></i>
+                    </div>
+
+                    <h3 class="text-xl font-semibold group-hover:text-primary">
+                        Backend Development
+                    </h3>
+
+                    <p class="mt-2 text-gray-600 dark:text-gray-400 text-sm">
+                        Scalable APIs & server-side logic
+                    </p>
+                </div>
+
+                <!-- Database Card -->
+                <div onclick="openModal('database')" class="cursor-pointer group bg-white dark:bg-darkbg p-6 rounded-xl shadow
+               hover:-translate-y-2 hover:shadow-2xl transition" data-aos="fade-up" data-aos-delay="200">
+
+                    <div class="flex gap-4 text-4xl text-primary mb-4">
+                        <i class="devicon-postgresql-plain"></i>
+                        <i class="devicon-mysql-plain"></i>
+                    </div>
+
+                    <h3 class="text-xl font-semibold group-hover:text-primary">
+                        Databases
+                    </h3>
+
+                    <p class="mt-2 text-gray-600 dark:text-gray-400 text-sm">
+                        Data modeling & persistence
+                    </p>
+                </div>
+
+                <!-- Tools Card -->
+                <div onclick="openModal('tools')" class="cursor-pointer group bg-white dark:bg-darkbg p-6 rounded-xl shadow
+               hover:-translate-y-2 hover:shadow-2xl transition" data-aos="fade-up" data-aos-delay="300">
+
+                    <div class="flex gap-4 text-4xl text-primary mb-4">
+                        <i class="devicon-git-plain"></i>
+                        <i class="devicon-docker-plain"></i>
+                    </div>
+
+                    <h3 class="text-xl font-semibold group-hover:text-primary">
+                        Tools & DevOps
+                    </h3>
+
+                    <p class="mt-2 text-gray-600 dark:text-gray-400 text-sm">
+                        Version control & deployment
+                    </p>
+                </div>
+
             </div>
         </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-5">
-        <div class="container">
-            <h2 class="text-center mb-4">Projects</h2>
-            <div class="row">
-                <div class="col-md-6 mb-4">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h5 class="card-title">Inventory Management System (C++)</h5>
-                            <p class="card-text">A C++ application to manage inventory including adding/removing items,
-                                tracking stock levels, and generating sales reports.</p>
+
+
+    <!-- ================= SERVICES ================= -->
+    <section id="services" class="py-20 bg-gray-50 dark:bg-slate-900" data-aos="fade-up">
+        <div class="max-w-6xl mx-auto px-6">
+
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <h2 class="text-3xl font-bold mb-4">What I Offer</h2>
+                <p class="text-slate-600 dark:text-gray-400">
+                    I help individuals and businesses build reliable, scalable, and
+                    user-friendly web solutions using modern technologies.
+                </p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+
+                <!-- Service Card -->
+                <div class="group bg-white dark:bg-darkbg p-8 rounded-2xl shadow
+               hover:-translate-y-2 hover:shadow-2xl transition">
+
+                    <div class="w-12 h-12 flex items-center justify-center rounded-xl
+                 bg-primary/10 text-primary mb-6">
+                        <!-- Code Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-semibold mb-3 group-hover:text-primary">
+                        Web Development
+                    </h3>
+
+                    <p class="text-slate-600 dark:text-gray-400 text-sm leading-relaxed">
+                        Building responsive and accessible web applications with modern
+                        frontend and backend technologies.
+                    </p>
+                </div>
+
+                <!-- API Development -->
+                <div class="group bg-white dark:bg-darkbg p-8 rounded-2xl shadow
+               hover:-translate-y-2 hover:shadow-2xl transition">
+
+                    <div class="w-12 h-12 flex items-center justify-center rounded-xl
+                 bg-primary/10 text-primary mb-6">
+                        <!-- API Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-semibold mb-3 group-hover:text-primary">
+                        API Development
+                    </h3>
+
+                    <p class="text-slate-600 dark:text-gray-400 text-sm leading-relaxed">
+                        Designing and building secure REST APIs using Django REST Framework
+                        for seamless frontend-backend communication.
+                    </p>
+                </div>
+
+                <!-- Database Integration -->
+                <div class="group bg-white dark:bg-darkbg p-8 rounded-2xl shadow
+               hover:-translate-y-2 hover:shadow-2xl transition">
+
+                    <div class="w-12 h-12 flex items-center justify-center rounded-xl
+                 bg-primary/10 text-primary mb-6">
+                        <!-- Database Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6c0-1.657 3.582-3 8-3s8 1.343 8 3-3.582 3-8 3-8-1.343-8-3z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6v6c0 1.657 3.582 3 8 3s8-1.343 8-3V6" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 12v6c0 1.657 3.582 3 8 3s8-1.343 8-3v-6" />
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-semibold mb-3 group-hover:text-primary">
+                        Database Integration
+                    </h3>
+
+                    <p class="text-slate-600 dark:text-gray-400 text-sm leading-relaxed">
+                        Designing efficient database schemas and integrating PostgreSQL
+                        and MySQL for reliable data management.
+                    </p>
+                </div>
+
+                <!-- Deployment -->
+                <div class="group bg-white dark:bg-darkbg p-8 rounded-2xl shadow
+               hover:-translate-y-2 hover:shadow-2xl transition">
+
+                    <div class="w-12 h-12 flex items-center justify-center rounded-xl
+                 bg-primary/10 text-primary mb-6">
+                        <!-- Cloud Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 15a4 4 0 014-4h1a5 5 0 019.9-1A4 4 0 0119 15H3z" />
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-semibold mb-3 group-hover:text-primary">
+                        Deployment & Maintenance
+                    </h3>
+
+                    <p class="text-slate-600 dark:text-gray-400 text-sm leading-relaxed">
+                        Deploying applications using Docker and cloud platforms, with
+                        ongoing maintenance and performance improvements.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects" class="py-20 bg-gray-50 dark:bg-slate-900" data-aos="fade-up">
+        <div class="max-w-6xl mx-auto px-6">
+
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <h2 class="text-3xl font-bold mb-4">Projects</h2>
+                <p class="text-slate-600 dark:text-gray-400">
+                    A selection of projects that demonstrate my ability to design,
+                    build, and deploy real-world web applications.
+                </p>
+            </div>
+
+            <div class="grid gap-10 md:grid-cols-2">
+
+                <!-- Project Card -->
+                <div class="group bg-white dark:bg-darkbg rounded-2xl shadow
+               hover:-translate-y-2 hover:shadow-2xl transition overflow-hidden">
+
+                    <!-- Project Image -->
+                    <div class="h-48 bg-gradient-to-br from-primary/20 to-purple-500/20"></div>
+
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 group-hover:text-primary">
+                            Task Management Web Application
+                        </h3>
+
+                        <p class="text-slate-600 dark:text-gray-400 text-sm leading-relaxed mb-4">
+                            Developed a full-stack task management application that allows users
+                            to create, update, and organize tasks efficiently.
+                            Implemented secure user authentication and role-based access.
+                        </p>
+
+                        <ul class="text-sm text-slate-500 dark:text-gray-400 mb-4 space-y-1">
+                            <li>• Built RESTful APIs using Django REST Framework</li>
+                            <li>• Designed responsive UI with React and Tailwind CSS</li>
+                            <li>• Integrated PostgreSQL for persistent data storage</li>
+                        </ul>
+
+                        <!-- Tech Stack -->
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 text-xs rounded-full bg-primary/10 text-primary">React</span>
+                            <span class="px-3 py-1 text-xs rounded-full bg-primary/10 text-primary">Django</span>
+                            <span class="px-3 py-1 text-xs rounded-full bg-primary/10 text-primary">PostgreSQL</span>
+                        </div>
+
+                        <!-- Links -->
+                        <div class="flex gap-4">
+                            <a href="#" class="text-primary font-medium hover:underline">
+                                Live Demo
+                            </a>
+                            <a href="#" class="text-primary font-medium hover:underline">
+                                GitHub
+                            </a>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 mb-4">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h5 class="card-title">Student Records System (Flask + Python)</h5>
-                            <p class="card-text">A CRUD web app for managing student academic records with Flask,
-                                SQLite, and Python, featuring secure login and user-friendly UI.</p>
+
+                <!-- Project Card -->
+                <div class="group bg-white dark:bg-darkbg rounded-2xl shadow
+               hover:-translate-y-2 hover:shadow-2xl transition overflow-hidden">
+
+                    <div class="h-48 bg-gradient-to-br from-primary/20 to-purple-500/20"></div>
+
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 group-hover:text-primary">
+                            Student Records Management System
+                        </h3>
+
+                        <p class="text-slate-600 dark:text-gray-400 text-sm leading-relaxed mb-4">
+                            Built a CRUD-based web application for managing student academic records.
+                            Focused on data accuracy, usability, and secure access control.
+                        </p>
+
+                        <ul class="text-sm text-slate-500 dark:text-gray-400 mb-4 space-y-1">
+                            <li>• Implemented CRUD operations using Flask and Python</li>
+                            <li>• Designed database schema using SQLite</li>
+                            <li>• Created clean and user-friendly interfaces</li>
+                        </ul>
+
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 text-xs rounded-full bg-primary/10 text-primary">Python</span>
+                            <span class="px-3 py-1 text-xs rounded-full bg-primary/10 text-primary">Flask</span>
+                            <span class="px-3 py-1 text-xs rounded-full bg-primary/10 text-primary">SQLite</span>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <a href="#" class="text-primary font-medium hover:underline">
+                                Live Demo
+                            </a>
+                            <a href="#" class="text-primary font-medium hover:underline">
+                                GitHub
+                            </a>
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="bg-light py-5">
-        <div class="container">
-            <h2 class="text-center mb-4">Contact Me</h2>
-            <form action="https://formsubmit.co/wycliffebett21@gmail.com" method="POST" class="mx-auto"
-                style="max-width: 600px;">
-                <!-- Add hidden input to prevent spam -->
-                <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_next" value="thankyou.html">
 
-                <div class="mb-3">
-                    <label for="name" class="form-label">Full Name</label>
-                    <input type="text" class="form-control" name="name" required />
+    <!-- ================= HOW I WORK ================= -->
+    <section id="process" class="py-20" data-aos="fade-up">
+        <div class="max-w-6xl mx-auto px-6">
+
+            <!-- Header -->
+            <div class="text-center max-w-2xl mx-auto mb-20">
+                <h2 class="text-3xl font-bold mb-4">How I Work</h2>
+                <p class="text-slate-600 dark:text-gray-400">
+                    A structured and thoughtful process I follow to deliver
+                    reliable and maintainable software solutions.
+                </p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="relative">
+
+                <!-- Vertical Line -->
+                <div class="absolute left-1/2 top-0 h-full w-0.5
+               bg-gradient-to-b from-primary/20 via-primary/40 to-primary/20
+               transform -translate-x-1/2 hidden md:block">
                 </div>
-                <div class="mb-3">
-                    <label for="email" class="form-label">Email Address</label>
-                    <input type="email" class="form-control" name="email" required />
+
+                <!-- Step 1 -->
+                <div class="mb-16 md:flex md:justify-start md:items-center">
+                    <div class="md:w-1/2 md:pr-12 text-right" data-aos="fade-right">
+                        <h3 class="text-xl font-semibold mb-2">Understanding the Problem</h3>
+                        <p class="text-slate-600 dark:text-gray-400 leading-relaxed">
+                            I start by understanding goals, requirements, and user needs
+                            to ensure the solution solves the right problem.
+                        </p>
+                    </div>
+
+                    <div class="hidden md:flex w-12 h-12 items-center justify-center
+                    rounded-full bg-primary text-white font-bold z-10">
+                        01
+                    </div>
                 </div>
-                <div class="mb-3">
-                    <label for="message" class="form-label">Your Message</label>
-                    <textarea class="form-control" name="message" rows="4" required></textarea>
+
+                <!-- Step 2 -->
+                <div class="mb-16 md:flex md:flex-row-reverse md:items-center">
+                    <div class="md:w-1/2 md:pl-12 text-left" data-aos="fade-left">
+                        <h3 class="text-xl font-semibold mb-2">Planning & Design</h3>
+                        <p class="text-slate-600 dark:text-gray-400 leading-relaxed">
+                            I plan the system architecture, choose appropriate tools,
+                            and design simple, user-friendly interfaces.
+                        </p>
+                    </div>
+
+                    <div class="hidden md:flex w-12 h-12 items-center justify-center
+                    rounded-full bg-primary text-white font-bold z-10">
+                        02
+                    </div>
                 </div>
-                <button type="submit" class="btn btn-primary w-100">Send Message</button>
-            </form>
+
+                <!-- Step 3 -->
+                <div class="mb-16 md:flex md:justify-start md:items-center">
+                    <div class="md:w-1/2 md:pr-12 text-right" data-aos="fade-right">
+                        <h3 class="text-xl font-semibold mb-2">Development & Testing</h3>
+                        <p class="text-slate-600 dark:text-gray-400 leading-relaxed">
+                            I build features incrementally, follow best practices,
+                            and test functionality to ensure reliability.
+                        </p>
+                    </div>
+
+                    <div class="hidden md:flex w-12 h-12 items-center justify-center
+                    rounded-full bg-primary text-white font-bold z-10">
+                        03
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="md:flex md:flex-row-reverse md:items-center">
+                    <div class="md:w-1/2 md:pl-12 text-left" data-aos="fade-left">
+                        <h3 class="text-xl font-semibold mb-2">Delivery & Improvement</h3>
+                        <p class="text-slate-600 dark:text-gray-400 leading-relaxed">
+                            I deliver working solutions, gather feedback,
+                            and continuously improve the product.
+                        </p>
+                    </div>
+
+                    <div class="hidden md:flex w-12 h-12 items-center justify-center
+                    rounded-full bg-primary text-white font-bold z-10">
+                        04
+                    </div>
+                </div>
+
+            </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-dark text-white text-center py-3">
-        <p>&copy; 2025 Wycliffe. All rights reserved.</p>
+    <!-- ================= EDUCATION ================= -->
+    <section id="education" class="py-20" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+
+            <!-- Header -->
+            <div class="text-center max-w-2xl mx-auto mb-20">
+                <h2 class="text-3xl font-bold mb-4">Education & Training</h2>
+                <p class="text-slate-600 dark:text-gray-400">
+                    Academic background and professional training that support
+                    my growth as a software engineer.
+                </p>
+            </div>
+
+            <!-- Education Items -->
+            <div class="space-y-16">
+
+                <!-- Diploma -->
+                <div class="group grid md:grid-cols-3 gap-8 items-start
+               relative pl-4">
+
+                    <!-- Accent Line -->
+                    <span class="absolute left-0 top-0 h-full w-[3px]
+                 bg-primary rounded-full
+                 scale-y-0 group-hover:scale-y-100
+                 transition-transform origin-top">
+                    </span>
+
+                    <!-- Date -->
+                    <div class="md:text-right text-sm text-slate-500 dark:text-gray-500">
+                        2021 – Present
+                    </div>
+
+                    <!-- Content -->
+                    <div class="md:col-span-2">
+                        <h3 class="text-xl font-semibold mb-1">
+                            Diploma in Computer Science
+                        </h3>
+
+                        <p class="text-slate-600 dark:text-gray-400 mb-4">
+                            Technical University of Kenya
+                        </p>
+
+                        <p class="text-slate-600 dark:text-gray-400 leading-relaxed">
+                            Building strong foundations in programming, databases,
+                            software engineering principles, and modern web development.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Divider -->
+                <div class="h-px bg-slate-200 dark:bg-slate-800"></div>
+
+                <!-- Certification -->
+                <div class="group grid md:grid-cols-3 gap-8 items-start
+               relative pl-4">
+
+                    <!-- Accent Line -->
+                    <span class="absolute left-0 top-0 h-full w-[3px]
+                 bg-primary rounded-full
+                 scale-y-0 group-hover:scale-y-100
+                 transition-transform origin-top">
+                    </span>
+
+                    <!-- Date -->
+                    <div class="md:text-right text-sm text-slate-500 dark:text-gray-500">
+                        Completed
+                    </div>
+
+                    <!-- Content -->
+                    <div class="md:col-span-2">
+                        <h3 class="text-xl font-semibold mb-1">
+                            Software Development Certification
+                        </h3>
+
+                        <p class="text-slate-600 dark:text-gray-400 mb-4">
+                            Power Learn Project Africa (PLP)
+                        </p>
+
+                        <p class="text-slate-600 dark:text-gray-400 leading-relaxed">
+                            Completed intensive, hands-on training focused on full-stack
+                            software development, problem-solving, and real-world projects.
+                            Part of a continental initiative empowering
+                            African youth with in-demand technology skills.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="py-24
+         bg-slate-50 text-slate-900
+         dark:bg-slate-950 dark:text-white">
+
+        <div class="max-w-5xl mx-auto px-6">
+
+            <!-- Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold mb-4">Let’s Work Together</h2>
+                <p class="text-slate-600 dark:text-slate-300">
+                    Whether you’re looking to hire a junior developer or need help
+                    building a web solution, I’d be happy to hear from you.
+                </p>
+            </div>
+
+            <!-- Content -->
+            <div class="grid md:grid-cols-2 gap-16 items-start">
+
+                <!-- Left -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Get in Touch</h3>
+
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                        I’m open to junior developer roles, freelance projects,
+                        and collaborative opportunities. Feel free to reach out
+                        and I’ll respond as soon as possible.
+                    </p>
+
+                    <!-- Contact Info -->
+                    <ul class="space-y-4">
+
+                        <!-- Email -->
+                        <li class="flex items-center gap-4">
+                            <span class="text-primary">
+                                <!-- Email Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 8l9 6 9-6M4 6h16a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2z" />
+                                </svg>
+                            </span>
+                            <a href="mailto:wycliffebett21@gmail.com" class="hover:text-primary transition">
+                                wycliffebett21@gmail.com
+                            </a>
+                        </li>
+
+                        <!-- GitHub -->
+                        <li class="flex items-center gap-4">
+                            <span class="text-primary">
+                                <!-- GitHub Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24"
+                                    fill="currentColor">
+                                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.207
+                         11.387.6.113.793-.262.793-.583
+                         0-.287-.011-1.244-.017-2.255
+                         -3.338.726-4.042-1.416-4.042-1.416
+                         -.546-1.387-1.333-1.756-1.333-1.756
+                         -1.089-.745.083-.729.083-.729
+                         1.205.085 1.84 1.237 1.84 1.237
+                         1.07 1.834 2.809 1.305 3.495.998
+                         .108-.775.418-1.305.762-1.605
+                         -2.665-.303-5.466-1.332-5.466-5.93
+                         0-1.31.469-2.381 1.236-3.221
+                         -.124-.303-.536-1.523.117-3.176
+                         0 0 1.008-.322 3.301 1.23
+                         .957-.266 1.983-.399 3.003-.404
+                         1.02.005 2.047.138 3.006.404
+                         2.291-1.552 3.297-1.23 3.297-1.23
+                         .655 1.653.243 2.873.12 3.176
+                         .77.84 1.235 1.911 1.235 3.221
+                         0 4.61-2.807 5.624-5.479 5.921
+                         .43.372.823 1.102.823 2.222
+                         0 1.604-.014 2.896-.014 3.293
+                         0 .324.19.7.801.58
+                         C20.565 21.796 24 17.297 24 12
+                         24 5.37 18.63 0 12 0z" />
+                                </svg>
+                            </span>
+                            <a href="https://github.com/yourusername" class="hover:text-primary transition">
+                                GitHub
+                            </a>
+                        </li>
+
+                        <!-- LinkedIn -->
+                        <li class="flex items-center gap-4">
+                            <span class="text-primary">
+                                <!-- LinkedIn Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24"
+                                    fill="currentColor">
+                                    <path d="M20.447 20.452H17.21v-5.569
+                         c0-1.328-.027-3.037-1.852-3.037
+                         -1.853 0-2.136 1.445-2.136 2.939
+                         v5.667H9.003V9h3.112v1.561h.044
+                         c.434-.82 1.494-1.685 3.073-1.685
+                         3.285 0 3.89 2.164 3.89 4.977
+                         v6.599zM5.337 7.433c-1.004 0-1.815-.813-1.815-1.816
+                         0-1.004.811-1.815 1.815-1.815
+                         1.003 0 1.815.811 1.815 1.815
+                         0 1.003-.812 1.816-1.815 1.816zM6.956 20.452H3.716V9h3.24v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.727
+                         v20.545C0 23.227.792 24 1.771 24h20.451
+                         C23.2 24 24 23.227 24 22.273V1.727
+                         C24 .774 23.2 0 22.225 0z" />
+                                </svg>
+                            </span>
+                            <a href="https://linkedin.com/in/yourprofile" class="hover:text-primary transition">
+                                LinkedIn
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+
+                <!-- Right CTA -->
+                <div class="border border-slate-200 dark:border-white/20
+               rounded-2xl p-8">
+
+                    <h3 class="text-xl font-semibold mb-4">Available For</h3>
+
+                    <ul class="space-y-3 text-slate-600 dark:text-slate-300">
+                        <li>• Junior Software Engineer Roles</li>
+                        <li>• Freelance Web Development</li>
+                        <li>• API Development & Integrations</li>
+                        <li>• Collaborative Projects</li>
+                    </ul>
+
+                    <a href="mailto:wycliffebett21@gmail.com" class="inline-block mt-8 px-6 py-3
+                 bg-primary text-white font-semibold rounded-lg
+                 hover:scale-105 transition">
+                        Contact Me
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="border-t border-slate-200 bg-white text-slate-600
+         dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+
+        <!-- Bottom / Copyright -->
+        <div class="mt-10 mb-8 text-center text-sm text-slate-500 dark:text-slate-400">
+            © <span id="year"></span> Wycliffe Kipngeno. All rights reserved.
+        </div>
+
+        </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/script.js"></script>
+    <script>
+        // Set current year dynamically
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+
+    <!-- ================= SCRIPTS ================= -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 900,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+
+        let menuOpen = false;
+
+        menuToggle.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+
+            if (menuOpen) {
+                mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px';
+                menuIcon.classList.add('rotate-90');
+            } else {
+                closeMenu();
+            }
+        });
+
+        function closeMenu() {
+            mobileMenu.style.maxHeight = '0px';
+            menuIcon.classList.remove('rotate-90');
+            menuOpen = false;
+        }
+
+        // Auto-close menu on scroll
+        window.addEventListener('scroll', () => {
+            if (menuOpen) {
+                closeMenu();
+            }
+        });
+
+        // Theme toggle sync (desktop + mobile)
+        const html = document.documentElement;
+        const themeToggleDesktop = document.getElementById('themeToggle');
+        const themeToggleMobile = document.getElementById('themeToggleMobile');
+
+        // Load saved theme
+        if (localStorage.theme === 'dark') {
+            html.classList.add('dark');
+        }
+
+        function toggleTheme() {
+            html.classList.toggle('dark');
+            localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+        }
+
+        themeToggleDesktop.addEventListener('click', toggleTheme);
+        themeToggleMobile.addEventListener('click', toggleTheme);
+
+        const skillData = {
+            frontend: {
+                title: 'Frontend Development',
+                items: [
+                    'React – component-based UI development',
+                    'JavaScript (ES6+) – interactive features',
+                    'Tailwind CSS & Bootstrap – responsive styling',
+                    'Cross-browser & mobile-first design'
+                ]
+            },
+            backend: {
+                title: 'Backend Development',
+                items: [
+                    'Python – backend logic',
+                    'Django – scalable web applications',
+                    'Django REST Framework – API development',
+                    'Authentication & authorization'
+                ]
+            },
+            database: {
+                title: 'Databases',
+                items: [
+                    'PostgreSQL – relational database design',
+                    'MySQL – structured data storage',
+                    'Query optimization & indexing'
+                ]
+            },
+            tools: {
+                title: 'Tools & DevOps',
+                items: [
+                    'Git & GitHub – version control',
+                    'Docker – containerization',
+                    'Linux basics',
+                    'Deployment workflows'
+                ]
+            }
+        };
+
+        function openModal(type) {
+            title.textContent = skillData[type].title;
+            content.innerHTML = '';
+            skillData[type].items.forEach(item => {
+                content.innerHTML += `<li>• ${item}</li>`;
+            });
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+
 </body>
 
 </html>
